@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Try our app</title>
+<!-- Link preview for WhatsApp and other apps. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Try our shop app | جرّب تطبيقنا للمحلات">
+<meta property="og:description" content="4 small tasks, about 5 minutes. مشروع لطلبة بوليتكنك البحرين">
+<meta property="og:url" content="https://bur-m7th.github.io/mustaed-survey-form/test.html">
+<meta property="og:image" content="https://bur-m7th.github.io/mustaed-survey-form/preview-test.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A shop shelf with the title in English and Arabic">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{color-scheme:light;--ink:#14302a;--green:#0f5c43;--sun:#ffd23f;--line:#cbd8d1;--soft:#eef4f0;--mute:#53675f}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,-apple-system,Tahoma,Arial,sans-serif;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{background:var(--ink);color:#fff;padding:14px 20px}
+.w{max-width:600px;width:100%;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top b{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer}
+.lang{background:none;border:1px solid #6f8d83;border-radius:8px;padding:6px 14px;min-height:44px;color:#fff}
+progress{display:block;width:100%;height:6px;margin-top:12px;border:0;border-radius:3px;overflow:hidden;background:#33524a;appearance:none}
+progress::-webkit-progress-bar{background:#33524a}progress::-webkit-progress-value{background:var(--sun)}progress::-moz-progress-bar{background:var(--sun)}
+main{flex:1;padding:28px 20px 24px}
+h1{font-size:27px;line-height:1.3;margin:0 0 18px;text-wrap:balance}
+h1:focus{outline:none}
+p{margin:0 0 14px}.sm{color:var(--mute);font-size:16px}
+.opts{display:grid;gap:10px;border:0;padding:0;margin:0}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;text-align:start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+.opt i{flex:none;width:22px;height:22px;border:2px solid #8aa197;border-radius:50%}
+.opt[aria-pressed=true]{border-color:var(--green);background:var(--soft);font-weight:600}
+.opt[aria-pressed=true] i{border:7px solid var(--green)}
+@media(hover:hover){.opt:hover{border-color:var(--green)}}
+.go{background:var(--green);color:#fff;border:0;border-radius:12px;font-weight:600;padding:14px 26px;min-height:54px;width:100%}
+.lk{display:flex;align-items:center;justify-content:center;text-decoration:none;background:var(--sun);color:#2a1d00;margin-bottom:8px}
+.big{font-size:23px;min-height:76px}.two{display:block;text-align:center}
+.go:disabled{opacity:.6;cursor:default}
+.back{background:none;border:0;color:var(--green);font-weight:600;padding:10px 0;min-height:48px;margin-top:14px}
+:focus-visible{outline:3px solid #e0a800;outline-offset:2px}
+textarea{width:100%;min-height:130px;font:inherit;color:inherit;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px;resize:vertical}
+.pic{display:block;width:min(230px,62vw);height:auto;margin:4px auto 22px;border-radius:18px}
+.note{background:#fff4cc;border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:16px;overflow-wrap:anywhere}
+.err{color:#a3180f;font-weight:600}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="top"><b id="name"></b><button class="lang" id="lang" type="button"></button></div><progress id="bar" max="100" value="0" aria-label="Progress"></progress></div></header>
+<main><div class="w" id="app" aria-live="polite"></div></main>
+<script>
+/* ===== GOOGLE WEB APP URL ===== */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz_u1mgvpCsduGWkf9R74g8OmqsAbHV1ReDfubpxwrpg81kuiwRVYS79c-2_SOwiGt9jg/exec";
+/* ============================================================ */
+
+const ALL = {"test": [{"s": 1, "en": "Which one are you?", "ar": "من أنت؟", "o": [["Shop owner", "مالك محل"], ["Shop manager", "مدير محل"], ["Shop worker", "عامل في محل"], ["Customer", "زبون"], ["Other", "غير ذلك"]]}, {"s": 1, "en": "Date", "ar": "التاريخ", "o": null}, {"s": 1, "en": "Task 1: Check the shelf with the demo run, then finish. Did you manage?", "ar": "المهمة 1: افحص الرف بالعرض التجريبي ثم اضغط إنهاء. هل نجحت؟", "o": [["Y", "نعم، وحدي", "Yes, by myself"], ["H", "نعم، بمساعدة", "Yes, with help"], ["N", "لا", "No"]]}, {"s": 1, "en": "Task 2: Find what the shop must fix first. Did you manage?", "ar": "المهمة 2: ابحث عمّا يجب على المحل إصلاحه أولاً. هل نجحت؟", "o": [["Y", "نعم، وحدي", "Yes, by myself"], ["H", "نعم، بمساعدة", "Yes, with help"], ["N", "لا", "No"]]}, {"s": 1, "en": "Task 3: Find which products to sell this week. Did you manage?", "ar": "المهمة 3: ابحث عن المنتجات التي يجب بيعها هذا الأسبوع. هل نجحت؟", "o": [["Y", "نعم، وحدي", "Yes, by myself"], ["H", "نعم، بمساعدة", "Yes, with help"], ["N", "لا", "No"]]}, {"s": 1, "en": "Task 4: You are the owner. Find today's record that you can send. Did you manage?", "ar": "المهمة 4: أنت المالك. ابحث عن سجل اليوم الذي يمكنك إرساله. هل نجحت؟", "o": [["Y", "نعم، وحدي", "Yes, by myself"], ["H", "نعم، بمساعدة", "Yes, with help"], ["N", "لا", "No"]]}, {"s": 1, "en": "How easy was the app?", "ar": "ما مدى سهولة التطبيق؟", "o": [["1", "1 - صعب جداً", "1 - Very hard"], ["2", "2", "2"], ["3", "3", "3"], ["4", "4", "4"], ["5", "5 - سهل جداً", "5 - Very easy"]]}, {"s": 1, "en": "Would you use it, or want your shop to use it?", "ar": "هل ستستخدمه، أو تريد أن يستخدمه محلك؟", "o": [["1", "1 - بالتأكيد لا", "1 - Definitely not"], ["2", "2", "2"], ["3", "3", "3"], ["4", "4", "4"], ["5", "5 - بالتأكيد نعم", "5 - Definitely yes"]]}, {"s": 1, "en": "What confused you, or was hard to find?", "ar": "ما الذي أربكك أو كان من الصعب العثور عليه؟", "o": null}, {"s": 1, "en": "What is missing? What should we change?", "ar": "ما الذي ينقص التطبيق؟ وماذا نغيّر؟", "o": null}]};
+const MODE = 'test';
+const PIC = "";
+const T = {
+ en:{name:'Shop shelves survey',tname:'Try our app',th:'Try our shop app',t1:'We are Bahrain Polytechnic students. You will try our app and do 4 small tasks. It takes about 5 minutes.',t2:'We are testing the app, not you. If something is hard, that is what we need to know. Please do not write your name.',start:'Start',openapp:'Open the app',opentip:'It opens in a new tab. Try the task there, then come back here.',lang:'العربية',h:'Expired products and missing prices',
+  i1:'We are Bahrain Polytechnic students testing an idea about shop shelves. We do not work for any ministry.',
+  i2:'Please do not write any shop\'s name. Your answers are anonymous and used only for our project.',
+  shop:'I work in a shop',customer:'I am a customer',who:'It takes 2 to 3 minutes. Which one are you?',back:'Back',next:'Next',send:'Send my answers',sending:'Sending…',of:(a,b)=>`Question ${a} of ${b}`,
+  ah:'Now, our idea',ap:'Mustaed is a phone app. You point the camera along the shelf. It tells you which products are expired, which have no price, and what to fix first. The owner gets a short daily report.',apc:'Mustaed is a phone app for shops. The worker points the camera along the shelf, and it shows which products are expired or have no price, so the shop fixes them before you find them.',ap2:'An honest "no" helps us too.',alt:'The app checking a shelf, with one expired product and one product without a price marked in red',
+  opt:'You can leave this empty.',thanks:'Thank you',saved:'Your answers were sent.',later:'There is no connection now. Your answers are saved on this phone, and they will be sent when this page is open with internet.',again:'New answer',
+  bad:'Your answers could not be sent. Please try again.',setup:'This form is not connected yet. Add the Google web app URL to SCRIPT_URL in index.html.',wait:n=>`${n} saved on this phone and waiting to be sent.`},
+ ar:{name:'استبيان رفوف المحلات',tname:'جرّب تطبيقنا',th:'جرّب تطبيقنا للمحلات',t1:'نحن طلبة في بوليتكنك البحرين. ستجرّب تطبيقنا وتنفّذ 4 مهام صغيرة. يستغرق ذلك حوالي 5 دقائق.',t2:'نحن نختبر التطبيق ولا نختبرك. إذا كان شيء ما صعباً فهذا ما نريد معرفته. يُرجى عدم كتابة اسمك.',start:'ابدأ',openapp:'افتح التطبيق',opentip:'يفتح في صفحة جديدة. جرّب المهمة هناك ثم ارجع إلى هنا.',lang:'English',h:'المنتجات المنتهية والأسعار الناقصة',
+  i1:'نحن طلبة في بوليتكنك البحرين نختبر فكرة عن رفوف المحلات. نحن لا نتبع أي وزارة.',
+  i2:'يُرجى عدم كتابة اسم أي محل. إجاباتك مجهولة الهوية وتُستخدم لمشروعنا فقط.',
+  shop:'أعمل في محل',customer:'أنا زبون',who:'يستغرق من دقيقتين إلى 3 دقائق. من أنت؟',back:'رجوع',next:'التالي',send:'إرسال الإجابات',sending:'جارٍ الإرسال…',of:(a,b)=>`السؤال ${a} من ${b}`,
+  ah:'والآن، فكرتنا',ap:'مستعد تطبيق على الهاتف. توجّه الكاميرا على طول الرف، فيخبرك بالمنتجات المنتهية والمنتجات التي بدون سعر، وما يجب إصلاحه أولاً. ويصل إلى المالك تقرير يومي قصير.',apc:'مستعد تطبيق للمحلات. يوجّه العامل الكاميرا على طول الرف، فيُظهر المنتجات المنتهية أو التي بدون سعر، ليصلحها المحل قبل أن تجدها أنت.',ap2:'إجابة «لا» الصريحة تفيدنا أيضاً.',alt:'التطبيق يفحص رفاً، مع تحديد منتج منتهي ومنتج بدون سعر باللون الأحمر',
+  opt:'يمكنك ترك هذا السؤال فارغاً.',thanks:'شكراً لك',saved:'تم إرسال إجاباتك.',later:'لا يوجد اتصال الآن. حُفظت إجاباتك على هذا الهاتف، وستُرسل عند فتح هذه الصفحة مع وجود الإنترنت.',again:'إجابة جديدة',
+  bad:'تعذّر إرسال إجاباتك. حاول مرة أخرى.',setup:'النموذج غير متصل بعد. أضف رابط Google إلى SCRIPT_URL في ملف index.html.',wait:n=>`${n} محفوظة على هذا الهاتف وبانتظار الإرسال.`}};
+const by = (new URLSearchParams(location.search).get('by')||'').trim().slice(0,30);
+const KEY='mustaed-survey-queue';
+let lang='en',mem=[],ans,at,id,busy=false,msg='',end='';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return mem}};
+const store=q=>{mem=q;try{localStorage.setItem(KEY,JSON.stringify(q));return true}catch(e){return false}};
+const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+// screens: language, intro, one per question (the app picture comes before the first app question), end
+let kind='',Q=[],steps=['lang','intro'];
+function choose(k){kind=k;Q=ALL[k];steps=['lang','intro'];Q.forEach((q,i)=>{if(q.s===2&&Q[i-1].s!==2)steps.push('app');steps.push(i)});if(ans.length!==Q.length||ans.kind!==k){ans=Q.map(()=>'');ans.kind=k}move(1)}
+// a question that is skipped because an earlier answer already settles it
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const SKIP={test:{1:today},shop:{7:()=>ans[6]==='No'?'No warning':ans[6]==='Prefer not to say'?ans[6]:''},customer:{4:()=>ans[2]==='No'&&ans[3]==='No'?'It never happened':''}};
+const skip=s=>kind&&SKIP[kind][s]?SKIP[kind][s]():'';
+const HIDE={test:{},shop:{7:'No warning'},customer:{4:'It never happened'}};
+function reset(){ans=[];kind='';at=0;id=newId();msg='';end=''}
+function el(tag,o,...kids){const e=document.createElement(tag);for(const k in o||{}){if(k==='on')e.onclick=o[k];else if(k==='text')e.textContent=o[k];else e.setAttribute(k,o[k])}kids.forEach(k=>k&&e.append(k));return e}
+const app=document.getElementById('app');
+function move(d){at+=d;const v=skip(steps[at]);if(v){ans[steps[at]]=v;at+=d}else if(kind&&HIDE[kind][steps[at]]&&ans[steps[at]]===HIDE[kind][steps[at]])ans[steps[at]]='';msg='';draw(true)}
+function draw(focus){
+ const t=T[lang],s=end||steps[at],k=[];
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title=MODE==='test'?t.tname:t.name;
+ document.getElementById('name').textContent=document.title;document.getElementById('lang').textContent=t.lang;document.getElementById('lang').style.visibility=s==='lang'?'hidden':'';document.getElementById('lang').lang=lang==='ar'?'en':'ar';
+ document.getElementById('bar').value=end?100:kind?Math.max(0,at-1)/(steps.length-1)*100:0;
+ const H=x=>el('h1',{tabindex:'-1',text:x}),back=()=>el('button',{class:'back',type:'button',text:t.back,on:()=>move(-1)});
+ if(s==='lang'){
+  const n=load().length;if(n)k.push(el('p',{class:'note',text:t.wait(n)}));
+  if(!SCRIPT_URL)k.push(el('p',{class:'note',text:t.setup}));
+  const hd=H('');hd.append(el('span',{lang:'ar',dir:'rtl',class:'two',text:'اختر اللغة'}),el('span',{lang:'en',dir:'ltr',class:'two',text:'Choose your language'}));
+  const L=(c,x)=>el('button',{class:'go big',type:'button',lang:c,text:x,on:()=>{lang=c;move(1)}});
+  k.push(hd,el('div',{class:'opts'},L('ar','العربية'),L('en','English')));
+ }else if(s==='intro'&&MODE==='test'){
+  k.push(H(t.th),el('p',{text:t.t1}),el('p',{text:t.t2}),el('button',{class:'go',type:'button',text:t.start,on:()=>choose('test')}),back());
+ }else if(s==='intro'){
+  k.push(H(t.h),el('p',{text:t.i1}),el('p',{text:t.i2}),el('p',{text:t.who}),el('div',{class:'opts'},el('button',{class:'go',type:'button',text:t.shop,on:()=>choose('shop')}),el('button',{class:'go',type:'button',text:t.customer,on:()=>choose('customer')})),back());
+ }else if(s==='app')k.push(H(t.ah),el('p',{text:kind==='customer'?t.apc:t.ap}),el('p',{text:t.ap2}),el('img',{class:'pic',src:PIC,alt:t.alt,width:468,height:798}),el('button',{class:'go',type:'button',text:t.next,on:()=>move(1)}),back());
+ else if(s==='sent'||s==='later'){
+  k.push(H(t.thanks),el('p',{text:s==='sent'?t.saved:t.later}));
+  if(by)k.push(el('button',{class:'go',type:'button',text:t.again,on:()=>{reset();draw(true)}}));
+ }else{
+  const q=Q[s];k.push(el('p',{class:'sm',text:kind==='test'?t.of(s>1?s:1,Q.length-1):t.of(s+1,Q.length)}),H(q[lang]));
+  if(kind==='test'&&s>=2&&s<=5)k.push(el('a',{class:'go lk',href:'app.html',target:'mustaedapp',text:t.openapp}),el('p',{class:'sm',text:t.opentip}));
+  if(q.o){const f=el('div',{class:'opts',role:'group','aria-label':q[lang]});
+   q.o.filter(o=>o[0]!==HIDE[kind][s]||kind==='customer'&&!ans[2].startsWith('Yes')&&!ans[3].startsWith('Yes')).forEach(o=>f.append(el('button',{class:'opt',type:'button','aria-pressed':String(ans[s]===o[0]),on:()=>pick(s,o[0])},el('i',{'aria-hidden':'true'}),el('span',{text:lang==='ar'?o[1]:o[2]||o[0]}))));
+   k.push(f,back());
+  }else{const a=el('textarea',{maxlength:'900','aria-label':q[lang]});a.value=ans[s];a.oninput=()=>ans[s]=a.value;
+   k.push(el('p',{class:'sm',text:t.opt}),a,msg&&el('p',{class:'err',role:'alert',text:t[msg]}));
+   const fin=s===Q.length-1,g=el('button',{class:'go',type:'button',text:busy?t.sending:fin?t.send:t.next,on:fin?send:()=>move(1)});g.disabled=busy;k.push(g);if(!busy)k.push(back());}
+ }
+ app.replaceChildren(...k.filter(Boolean));
+ if(focus){scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true})}
+}
+let lock=false;
+function pick(i,v){
+ if(lock)return;lock=true;ans[i]=v;
+ draw();
+ setTimeout(()=>{lock=false;move(1)},220);
+}
+async function post(d){
+ const c=new AbortController(),tm=setTimeout(()=>c.abort(),25000);
+ try{const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),signal:c.signal});return await r.json()}finally{clearTimeout(tm)}
+}
+function finish(s){end=s;draw(true)}
+async function send(){
+ if(busy)return;if(!SCRIPT_URL){msg='setup';draw();return}
+ busy=true;msg='';draw();const d={id,by,kind,answers:ans.map(x=>x.trim())};let s='';
+ try{const r=await post(d);s=r.ok?'sent':'bad'}
+ catch(e){const q=load();if(!q.some(x=>x.id===id))q.push(d);s=store(q)?'later':'bad'}
+ busy=false;if(s==='bad'){msg='bad';draw()}else{finish(s);if(s==='sent')flush()}
+}
+let flushing=false;
+async function flush(){
+ if(flushing||!SCRIPT_URL)return;flushing=true;
+ try{for(const d of load()){const r=await post(d);if(!r.ok)break;store(load().filter(x=>x.id!==d.id))}}catch(e){}
+ flushing=false;if(!end&&steps[at]==='lang')draw();
+}
+document.getElementById('lang').onclick=()=>{lang=lang==='en'?'ar':'en';draw()};
+addEventListener('online',flush);
+if((navigator.language||'').startsWith('ar'))lang='ar';
+reset();draw();flush();
+</script>
+</body>
+</html>
